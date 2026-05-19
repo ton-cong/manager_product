@@ -164,6 +164,31 @@ public class OrderServiceImpl implements OrderService {
         Order order = orderRepository.findById(orderId)
                 .orElseThrow(() -> new RuntimeException("Order not found with id: " + orderId));
                 
+        OrderStatus currentStatus = order.getStatus();
+        
+        // Ngăn chặn thay đổi trạng thái nếu đơn hàng đã hoàn thành hoặc đã hủy
+        if (currentStatus == OrderStatus.completed) {
+            throw new RuntimeException("Không thể thay đổi trạng thái của đơn hàng đã hoàn thành!");
+        }
+        if (currentStatus == OrderStatus.cancelled) {
+            throw new RuntimeException("Không thể thay đổi trạng thái của đơn hàng đã hủy!");
+        }
+        
+        // Ràng buộc quy trình dịch chuyển trạng thái (State Machine) - Không cho phép nhảy cóc trạng thái
+        if (currentStatus == OrderStatus.pending) {
+            if (status != OrderStatus.processing && status != OrderStatus.cancelled) {
+                throw new RuntimeException("Đơn hàng chờ xác nhận (PENDING) chỉ có thể chuyển sang Đang xử lý (CONFIRMED) hoặc Đã hủy (CANCELLED)!");
+            }
+        } else if (currentStatus == OrderStatus.processing) {
+            if (status != OrderStatus.shipping && status != OrderStatus.cancelled) {
+                throw new RuntimeException("Đơn hàng đã xác nhận (CONFIRMED) chỉ có thể chuyển sang Đang giao (SHIPPING) hoặc Đã hủy (CANCELLED)!");
+            }
+        } else if (currentStatus == OrderStatus.shipping) {
+            if (status != OrderStatus.completed && status != OrderStatus.cancelled) {
+                throw new RuntimeException("Đơn hàng đang giao (SHIPPING) chỉ có thể chuyển sang Đã giao (DELIVERED) hoặc Đã hủy (CANCELLED)!");
+            }
+        }
+                
         // Restore stock if cancelled
         if (status == OrderStatus.cancelled && order.getStatus() != OrderStatus.cancelled) {
             List<OrderItem> items = orderItemRepository.findByOrderId(orderId);

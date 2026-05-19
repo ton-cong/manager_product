@@ -1112,3 +1112,62 @@ UPDATE products SET description = 'Laptop gập màn OLED kèm bút stylus'     
 UPDATE products SET description = 'Workstation di động dành cho đồ họa'      WHERE id = 37;
 UPDATE products SET description = 'Workstation di động cao cấp nhất'         WHERE id = 38;
 UPDATE products SET description = 'Workstation 16 inch hiệu năng cực mạnh'   WHERE id = 39;
+
+-- ============================================
+-- DỮ LIỆU ĐOẠN CHAT GIỮA KHÁCH HÀNG VÀ ADMIN
+-- ============================================
+use lapton;
+INSERT INTO conversations (id, user_id, admin_id, last_message, last_message_at) VALUES
+(1, 2, 1, 'Dạ vâng, bên em sẽ giao trước 5h chiều nay cho anh nhé ạ.', '2026-05-17 16:30:00'),
+(2, 3, 1, 'Cảm ơn admin nhé, máy dùng rất mượt ạ!', '2026-05-17 10:15:00'),
+(3, 4, 1, 'Dạ anh mang máy qua chi nhánh gần nhất để kỹ thuật bên em kiểm tra và hỗ trợ đổi mới ngay cho anh nhé.', '2026-05-16 15:45:00'),
+(4, 5, 1, 'Bên em đã nhận được thanh toán 18.990.000đ của chị rồi ạ. Đơn hàng đang được đóng gói và gửi đi.', '2026-05-16 11:20:00'),
+(5, 6, 1, 'Với nhu cầu lập trình và thỉnh thoảng chơi game nhẹ, ASUS ROG Zephyrus G14 là sự lựa chọn tuyệt vời nhất đó ạ.', '2026-05-15 14:00:00'),
+(6, 7, 1, 'Chương trình giảm giá 500k cho học sinh sinh viên vẫn đang áp dụng khi mang kèm thẻ HSSV ạ.', '2026-05-15 09:30:00');
+
+INSERT INTO messages (sender_id, conversation_id, content, message_type, created_at) VALUES
+-- Cuộc hội thoại 1 (Nguyen Van An - id 2)
+(2, 1, 'Chào shop, mình mới đặt mua chiếc ASUS ROG Strix G15 hôm qua.', 'text', '2026-05-17 16:00:00'),
+(1, 1, 'TQuad Store xin chào anh An! Dạ bên em có thể giúp gì cho anh ạ?', 'text', '2026-05-17 16:05:00'),
+(2, 1, 'Đơn hàng của mình có ghi chú là giao trong giờ hành chính. Hôm nay có giao kịp không shop? Vì sau 5h chiều là công ty mình đóng cửa.', 'text', '2026-05-17 16:15:00'),
+(1, 1, 'Dạ đơn hàng của anh đang được shipper đi giao rồi ạ. Để em liên hệ shipper ưu tiên giao sớm cho anh trước 5h nhé.', 'text', '2026-05-17 16:20:00'),
+(2, 1, 'Cảm ơn shop nhiều nhé, nhận được hàng mình sẽ báo.', 'text', '2026-05-17 16:25:00'),
+(1, 1, 'Dạ vâng, bên em sẽ giao trước 5h chiều nay cho anh nhé ạ.', 'text', '2026-05-17 16:30:00'),
+
+-- Cuộc hội thoại 2 (Tran Thi Binh - id 3)
+(3, 2, 'Alo shop ơi, chế độ bảo hành MacBook bên mình là như thế nào vậy ạ?', 'text', '2026-05-17 09:45:00'),
+(1, 2, 'Chào chị Bình! Đối với dòng MacBook M3 chị vừa mua, bên em bảo hành chính hãng 12 tháng tại các trung tâm ủy quyền của Apple hoặc chị có thể mang trực tiếp qua shop để bên em hỗ trợ gửi đi bảo hành nhé ạ.', 'text', '2026-05-17 09:55:00'),
+(3, 2, 'À dạ, vậy là bảo hành toàn quốc luôn đúng không shop?', 'text', '2026-05-17 10:00:00'),
+(1, 2, 'Dạ đúng rồi chị, máy chính hãng mã SA/A nên chị hoàn toàn yên tâm bảo hành toàn quốc nha.', 'text', '2026-05-17 10:10:00'),
+(3, 2, 'Cảm ơn admin nhé, máy dùng rất mượt ạ!', 'text', '2026-05-17 10:15:00'),
+
+-- Cuộc hội thoại 3 (Le Van Cuong - id 4)
+(4, 3, 'Shop ơi máy mình mới mua hôm kia phát hiện bị 1 điểm chết trên màn hình.', 'text', '2026-05-16 15:15:00'),
+(1, 3, 'Dạ TQuad Store xin lỗi anh Cường vì sự bất tiện này ạ! Anh có thể chụp lại điểm chết hoặc mang máy qua cửa hàng để kỹ thuật kiểm tra không ạ?', 'text', '2026-05-16 15:20:00'),
+(4, 3, 'Mình có chụp lại đây, điểm nhỏ màu xanh ở góc dưới bên trái màn hình.', 'text', '2026-05-16 15:30:00'),
+(1, 3, 'Dạ theo chính sách của bên em, trong vòng 7 ngày đầu nếu máy có lỗi phần cứng từ nhà sản xuất (bao gồm cả điểm chết màn hình), anh sẽ được đổi máy mới 100% ạ.', 'text', '2026-05-16 15:35:00'),
+(4, 3, 'Ồ vậy tốt quá, chiều mình mang qua shop đổi được chứ?', 'text', '2026-05-16 15:40:00'),
+(1, 3, 'Dạ anh mang máy qua chi nhánh gần nhất để kỹ thuật bên em kiểm tra và hỗ trợ đổi mới ngay cho anh nhé.', 'text', '2026-05-16 15:45:00'),
+
+-- Cuộc hội thoại 4 (Pham Thi Dung - id 5)
+(5, 4, 'Chào admin, mình vừa chuyển khoản thanh toán cho đơn hàng số 4 của mình rồi đó.', 'text', '2026-05-16 11:00:00'),
+(1, 4, 'Dạ chào chị Dung! Chị vui lòng đợi em check với kế toán một chút nhé ạ.', 'text', '2026-05-16 11:05:00'),
+(1, 4, 'Kế toán bên em vừa xác nhận nhận được số tiền 18.990.000đ của chị chuyển khoản với nội dung thanh toán đơn hàng số 4 rồi ạ!', 'text', '2026-05-16 11:12:00'),
+(5, 4, 'Ok shop, khoảng khi nào thì giao được hàng cho mình nhỉ?', 'text', '2026-05-16 11:18:00'),
+(1, 4, 'Bên em đã nhận được thanh toán 18.990.000đ của chị rồi ạ. Đơn hàng đang được đóng gói và gửi đi.', 'text', '2026-05-16 11:20:00'),
+
+-- Cuộc hội thoại 5 (Hoang Van Em - id 6)
+(6, 5, 'Chào shop, mình đang tìm một chiếc laptop phục vụ cho việc học lập trình CNTT, thỉnh thoảng có chơi game nhẹ như LoL hay FO4. Tầm tiền khoảng 25-30 triệu, có máy nào mỏng nhẹ pin tốt không shop?', 'text', '2026-05-15 13:30:00'),
+(1, 5, 'Chào bạn Em! Tầm tiền 25-30 triệu thì có rất nhiều lựa chọn tốt ạ. Nhưng nếu bạn cần mỏng nhẹ, pin tốt và cấu hình khỏe để code kèm gaming nhẹ thì bên mình cực kỳ đề xuất dòng ASUS ROG Zephyrus G14 ạ.', 'text', '2026-05-15 13:38:00'),
+(6, 5, 'Dòng Zephyrus G14 có nặng không shop? Cấu hình cụ thể thế nào?', 'text', '2026-05-15 13:45:00'),
+(1, 5, 'Dạ Zephyrus G14 cực kỳ mỏng nhẹ chỉ nặng khoảng 1.65kg thôi ạ. Cấu hình trang bị AMD Ryzen 9 7940HS cực mạnh cho compile code, đi kèm card rời RTX 4060 chiến mượt mọi game esport và màn hình OLED 2.8K 120Hz siêu đẹp nha.', 'text', '2026-05-15 13:52:00'),
+(6, 5, 'Nghe hấp dẫn quá, máy này có sẵn hàng ở showroom không shop để mình qua xem trực tiếp?', 'text', '2026-05-15 13:58:00'),
+(1, 5, 'Với nhu cầu lập trình và thỉnh thoảng chơi game nhẹ, ASUS ROG Zephyrus G14 là sự lựa chọn tuyệt vời nhất đó ạ.', 'text', '2026-05-15 14:00:00'),
+
+-- Cuộc hội thoại 6 (Vu Thi Phuong - id 7)
+(7, 6, 'Shop ơi, mình là sinh viên thì mua máy bên mình có được ưu đãi gì thêm không ạ?', 'text', '2026-05-15 09:00:00'),
+(1, 6, 'Chào bạn Phương! Hiện tại TQuad đang có chương trình Back to School cực kỳ ưu đãi dành riêng cho HSSV đó ạ.', 'text', '2026-05-15 09:08:00'),
+(7, 6, 'Dạ cụ thể chương trình như thế nào thế shop? Mình đang ngắm chiếc MacBook Air M2.', 'text', '2026-05-15 09:15:00'),
+(1, 6, 'Dạ đối với MacBook Air M2, bạn sẽ được giảm trực tiếp 500k vào giá bán, tặng kèm balo laptop cao cấp và hỗ trợ cài đặt phần mềm học tập miễn phí trọn đời máy nha.', 'text', '2026-05-15 09:20:00'),
+(7, 6, 'Thế khi mua mình cần mang theo những gì để được áp dụng khuyến mãi ạ?', 'text', '2026-05-15 09:28:00'),
+(1, 6, 'Chương trình giảm giá 500k cho học sinh sinh viên vẫn đang áp dụng khi mang kèm thẻ HSSV ạ.', 'text', '2026-05-15 09:30:00');

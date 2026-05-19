@@ -52,9 +52,8 @@ const InvoiceTemplate = ({ order, sellerInfo }) => {
     // Sử dụng tổng tiền từ đơn hàng làm gốc để đảm bảo tính chính xác tuyệt đối
     const totalPayment = order.totalPrice || order.totalAmount || 0;
     
-    // Giả định thuế VAT 10% đã bao gồm trong tổng tiền
-    const subtotal = Math.round(totalPayment / 1.1);
-    const vatAmount = totalPayment - subtotal;
+    // Không tính thuế suất VAT (Hóa đơn không có thuế VAT)
+    const subtotal = totalPayment;
 
     const date = order.createdAt ? new Date(order.createdAt) : new Date();
     
@@ -189,49 +188,25 @@ const InvoiceTemplate = ({ order, sellerInfo }) => {
                             <td className="text-right">{(item.price * item.quantity)?.toLocaleString()}</td>
                         </tr>
                     ))}
-                    {[...Array(Math.max(0, 8 - items.length))].map((_, i) => (
-                        <tr key={`empty-${i}`} style={{ height: '30px' }}>
-                            <td></td><td></td><td></td><td></td><td></td><td></td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-
-            <table className="summary-section">
-                <tbody>
+                    
+                    {/* TỔNG CỘNG TIỀN THANH TOÁN (Total payment) */}
                     <tr>
-                        <td colSpan="5" className="text-right font-bold" style={{ borderRight: 'none' }}>
-                            Cộng tiền hàng (Total amount):
-                        </td>
-                        <td className="text-right font-bold" style={{ width: '120px' }}>
-                            {subtotal.toLocaleString()}
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colSpan="3" style={{ borderRight: 'none' }}>
-                            Thuế suất GTGT (VAT rate): 10%
-                        </td>
-                        <td colSpan="2" className="text-right font-bold" style={{ borderLeft: 'none', borderRight: 'none' }}>
-                            Tiền thuế GTGT (VAT amount):
-                        </td>
-                        <td className="text-right font-bold">
-                            {vatAmount.toLocaleString()}
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colSpan="5" className="text-right font-bold" style={{ borderRight: 'none', fontSize: '15px' }}>
+                        <td colSpan="5" className="text-right font-bold" style={{ fontSize: '15px' }}>
                             TỔNG CỘNG TIỀN THANH TOÁN (Total payment):
                         </td>
                         <td className="text-right font-bold" style={{ fontSize: '15px' }}>
                             {totalPayment.toLocaleString()}
                         </td>
                     </tr>
+
+                    {/* Số tiền viết bằng chữ (Amount in words) */}
+                    <tr>
+                        <td colSpan="6" style={{ padding: '8px', fontSize: '13px' }}>
+                            Số tiền viết bằng chữ (Amount in words): <span style={{ fontStyle: 'italic', fontWeight: 'bold' }}>{numberToVietnameseWords(totalPayment)}</span>
+                        </td>
+                    </tr>
                 </tbody>
             </table>
-
-            <div className="amount-in-words">
-                Số tiền viết bằng chữ (Amount in words): <span style={{ fontStyle: 'italic', fontWeight: 'bold' }}>{numberToVietnameseWords(totalPayment)}</span>
-            </div>
 
             <div className="signature-section">
                 <div className="signature-box">

@@ -269,7 +269,7 @@ const DashboardHome = () => {
         series: [{
             type: 'pie', radius: ['50%', '70%'], center: ['50%', '50%'],
             data: paymentStats.map(p => ({
-                name: p.method === 'BANK_TRANSFER' ? 'VietQR' : 'COD',
+                name: p.method === 'BANK_TRANSFER' ? 'BANK TRANSFER' : 'COD',
                 value: p.count,
                 itemStyle: { color: p.method === 'BANK_TRANSFER' ? '#3b82f6' : '#f59e0b' },
             })),
@@ -447,7 +447,7 @@ const DashboardHome = () => {
                                         <td className="px-4 py-3.5 text-slate-400 text-xs max-w-xs truncate">{order.address || ''}</td>
                                         <td className="px-4 py-3.5">
                                             <span className="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">
-                                                {order.paymentMethod === 'BANK_TRANSFER' ? 'VietQR' : 'COD'}
+                                                {order.paymentMethod === 'BANK_TRANSFER' ? 'BANK TRANSFER' : 'COD'}
                                             </span>
                                         </td>
                                         <td className="px-4 py-3.5 text-right font-bold text-slate-900 text-xs">

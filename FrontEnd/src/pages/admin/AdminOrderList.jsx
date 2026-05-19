@@ -84,26 +84,6 @@ const AdminOrderList = () => {
         }
     };
 
-    const handleExportInvoice = async (orderId) => {
-        try {
-            setExporting(true);
-            const blob = await orderApi.exportInvoice(orderId);
-            const url = window.URL.createObjectURL(new Blob([blob]));
-            const link = document.createElement('a');
-            link.href = url;
-            link.setAttribute('download', `invoice_order_${orderId}.pdf`);
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            toast.success('Đang tải hóa đơn...');
-        } catch (error) {
-            console.error(error);
-            toast.error('Không thể xuất PDF');
-        } finally {
-            setExporting(false);
-        }
-    };
-
     const handlePrint = (order) => {
         setPrintOrder(order);
         // Tự động kích hoạt lệnh in sau khi modal đã render
@@ -217,7 +197,7 @@ const AdminOrderList = () => {
                                     </td>
                                     <td className="px-6 py-4">
                                         <span className={`px-2 py-1 rounded-full text-xs font-medium ${order.paymentMethod === 'BANK_TRANSFER' ? 'bg-blue-100 text-blue-700' : 'bg-orange-100 text-orange-700'}`}>
-                                            {order.paymentMethod === 'BANK_TRANSFER' ? 'VietQR' : 'COD'}
+                                            {order.paymentMethod === 'BANK_TRANSFER' ? 'BANK TRANSFER' : 'COD'}
                                         </span>
                                     </td>
                                     <td className="px-6 py-4 text-sm text-slate-500">
@@ -233,14 +213,7 @@ const AdminOrderList = () => {
                                             >
                                                 <EyeIcon className="h-5 w-5" />
                                             </button>
-                                            <button 
-                                                onClick={() => handleExportInvoice(order.id)}
-                                                disabled={exporting}
-                                                className="p-1.5 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors disabled:opacity-50"
-                                                title="Tải PDF (Backend)"
-                                            >
-                                                <DocumentArrowDownIcon className="h-5 w-5" />
-                                            </button>
+
                                             <button 
                                                 onClick={() => handlePrint(order)}
                                                 className="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors"
@@ -251,13 +224,63 @@ const AdminOrderList = () => {
                                             <select
                                                 value={order.status}
                                                 onChange={(e) => handleUpdateStatus(order.id, e.target.value)}
-                                                className="text-sm border border-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                                disabled={
+                                                    order.status?.toLowerCase() === 'completed' || 
+                                                    order.status?.toLowerCase() === 'cancelled'
+                                                }
+                                                className="text-sm border border-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100 disabled:text-slate-400"
                                             >
-                                                <option value="pending">Chờ xác nhận</option>
-                                                <option value="processing">Đang xử lý</option>
-                                                <option value="shipping">Đang giao</option>
-                                                <option value="completed">Đã giao</option>
-                                                <option value="cancelled">Đã hủy</option>
+                                                {/* Trạng thái PENDING */}
+                                                <option 
+                                                    value="pending" 
+                                                    disabled={order.status?.toLowerCase() !== 'pending'}
+                                                >
+                                                    Chờ xác nhận
+                                                </option>
+
+                                                {/* Trạng thái PROCESSING */}
+                                                <option 
+                                                    value="processing" 
+                                                    disabled={
+                                                        order.status?.toLowerCase() !== 'pending' && 
+                                                        order.status?.toLowerCase() !== 'processing'
+                                                    }
+                                                >
+                                                    Đang xử lý
+                                                </option>
+
+                                                {/* Trạng thái SHIPPING */}
+                                                <option 
+                                                    value="shipping" 
+                                                    disabled={
+                                                        order.status?.toLowerCase() !== 'processing' && 
+                                                        order.status?.toLowerCase() !== 'shipping'
+                                                    }
+                                                >
+                                                    Đang giao
+                                                </option>
+
+                                                {/* Trạng thái COMPLETED */}
+                                                <option 
+                                                    value="completed" 
+                                                    disabled={
+                                                        order.status?.toLowerCase() !== 'shipping' && 
+                                                        order.status?.toLowerCase() !== 'completed'
+                                                    }
+                                                >
+                                                    Đã giao
+                                                </option>
+
+                                                {/* Trạng thái CANCELLED */}
+                                                <option 
+                                                    value="cancelled" 
+                                                    disabled={
+                                                        order.status?.toLowerCase() === 'completed' || 
+                                                        order.status?.toLowerCase() === 'cancelled'
+                                                    }
+                                                >
+                                                    Đã hủy
+                                                </option>
                                             </select>
                                         </div>
                                     </td>
@@ -344,7 +367,7 @@ const AdminOrderList = () => {
                             <div className="border-t border-slate-100 pt-4 space-y-2">
                                 <div className="flex justify-between text-sm">
                                     <span className="text-slate-500">Phương thức thanh toán</span>
-                                    <span className="font-medium text-slate-900">{selectedOrder.paymentMethod === 'BANK_TRANSFER' ? 'Chuyển khoản (VietQR)' : 'Thanh toán khi nhận hàng (COD)'}</span>
+                                    <span className="font-medium text-slate-900">{selectedOrder.paymentMethod === 'BANK_TRANSFER' ? 'Chuyển khoản (BANK TRANSFER)' : 'Thanh toán khi nhận hàng (COD)'}</span>
                                 </div>
                                 <div className="flex justify-between text-sm">
                                     <span className="text-slate-500">Trạng thái</span>

@@ -147,16 +147,13 @@ public class PdfService {
         document.add(table);
 
         // --- SUMMARY ---
-        double vat = subtotal * 0.1;
-        double total = subtotal + vat;
+        double total = subtotal;
 
         PdfPTable sumTable = new PdfPTable(2);
         sumTable.setWidthPercentage(100);
         sumTable.setWidths(new float[]{8, 2});
         
-        addSumRow(sumTable, "Cộng tiền hàng (Total amount):", formatCurrency(subtotal), fontBold);
-        addSumRow(sumTable, "Thuế suất GTGT: 10%    Tiền thuế GTGT:", formatCurrency(vat), fontBold);
-        addSumRow(sumTable, "TỔNG CỘNG TIỀN THANH TOÁN:", formatCurrency(total), fontBold);
+        addSumRow(sumTable, "TỔNG CỘNG TIỀN THANH TOÁN (Total payment):", formatCurrency(total), fontBold);
         document.add(sumTable);
 
         Paragraph pWords = new Paragraph("Số tiền viết bằng chữ: " + NumberToWordsVN.convert(total), fontItalic);

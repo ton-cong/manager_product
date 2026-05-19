@@ -16,13 +16,13 @@ import { CheckCircleIcon as CheckCircleSolid } from '@heroicons/react/24/solid';
 // ─── Thông tin tài khoản ngân hàng nhận tiền ───
 // Thay đổi các thông tin này theo tài khoản thực của bạn
 const BANK_CONFIG = {
-    bankId: 'MB',             // Mã ngân hàng VietQR (MB, VCB, TCB, ACB, VPB, ...)
+    bankId: 'MB',             // Mã ngân hàng BANK TRANSFER (MB, VCB, TCB, ACB, VPB, ...)
     accountNo: '0123456789',  // Số tài khoản của shop
     accountName: 'CONG TY TQUAD', // Tên chủ tài khoản (in hoa, không dấu)
     template: 'compact2',     // compact | compact2 | qr_only | print
 };
 
-// Tạo URL VietQR
+// Tạo URL BANK TRANSFER
 const buildVietQRUrl = (amount, orderRef) => {
     const info = encodeURIComponent(`Thanh toan don hang ${orderRef}`);
     const name = encodeURIComponent(BANK_CONFIG.accountName);
@@ -56,7 +56,7 @@ const QRPaymentModal = ({ amount, orderRef, onConfirmed, onClose }) => {
                     <div className="flex items-center gap-3">
                         <QrCodeIcon className="h-6 w-6" />
                         <div>
-                            <h3 className="font-bold text-lg">Thanh toán VietQR</h3>
+                            <h3 className="font-bold text-lg">Thanh toán BANK TRANSFER</h3>
                             <p className="text-blue-200 text-xs">Quét mã bằng app ngân hàng</p>
                         </div>
                     </div>
@@ -80,7 +80,7 @@ const QRPaymentModal = ({ amount, orderRef, onConfirmed, onClose }) => {
                                 <div className="border-4 border-blue-100 rounded-2xl overflow-hidden shadow-lg">
                                     <img
                                         src={qrUrl}
-                                        alt="VietQR Payment"
+                                        alt="BANK TRANSFER Payment"
                                         className="w-52 h-52 object-contain"
                                         onError={(e) => {
                                             e.target.style.display = 'none';
@@ -212,7 +212,7 @@ const CheckoutPage = () => {
         e.preventDefault();
         if (!validateForm()) return;
 
-        if (paymentMethod === 'VIETQR') {
+        if (paymentMethod === 'BANK_TRANSFER') {
             setShowQR(true); // Hiện modal QR
         } else {
             await createOrder('COD');
@@ -332,16 +332,16 @@ const CheckoutPage = () => {
                                     </div>
                                 </label>
 
-                                {/* VietQR */}
-                                <label onClick={() => setPaymentMethod('VIETQR')}
-                                    className={`flex items-center gap-3 p-4 border-2 rounded-xl cursor-pointer transition-all ${paymentMethod === 'VIETQR' ? 'border-blue-500 bg-blue-50' : 'border-slate-200 hover:border-blue-200'}`}>
-                                    <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors ${paymentMethod === 'VIETQR' ? 'border-blue-500' : 'border-slate-300'}`}>
-                                        {paymentMethod === 'VIETQR' && <div className="w-2.5 h-2.5 rounded-full bg-blue-500"></div>}
+                                {/* BANK TRANSFER */}
+                                <label onClick={() => setPaymentMethod('BANK_TRANSFER')}
+                                    className={`flex items-center gap-3 p-4 border-2 rounded-xl cursor-pointer transition-all ${paymentMethod === 'BANK_TRANSFER' ? 'border-blue-500 bg-blue-50' : 'border-slate-200 hover:border-blue-200'}`}>
+                                    <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors ${paymentMethod === 'BANK_TRANSFER' ? 'border-blue-500' : 'border-slate-300'}`}>
+                                        {paymentMethod === 'BANK_TRANSFER' && <div className="w-2.5 h-2.5 rounded-full bg-blue-500"></div>}
                                     </div>
                                     <span className="text-2xl">📱</span>
                                     <div className="flex-1">
                                         <div className="flex items-center gap-2">
-                                            <p className="font-semibold text-slate-900 text-sm">Chuyển khoản VietQR</p>
+                                            <p className="font-semibold text-slate-900 text-sm">Chuyển khoản BANK TRANSFER</p>
                                             <span className="bg-green-100 text-green-700 text-[10px] font-bold px-1.5 py-0.5 rounded-full">KHUYÊN DÙNG</span>
                                         </div>
                                         <p className="text-xs text-slate-500">Quét QR bằng app ngân hàng bất kỳ • Xác nhận tức thì</p>
@@ -350,8 +350,8 @@ const CheckoutPage = () => {
                                 </label>
                             </div>
 
-                            {/* Preview QR info when VietQR selected */}
-                            {paymentMethod === 'VIETQR' && (
+                            {/* Preview QR info when BANK TRANSFER selected */}
+                            {paymentMethod === 'BANK_TRANSFER' && (
                                 <div className="mt-4 bg-gradient-to-br from-blue-50 to-slate-50 rounded-xl p-4 border border-blue-100">
                                     <div className="flex items-center gap-4">
                                         <img
@@ -430,7 +430,7 @@ const CheckoutPage = () => {
                                         </svg>
                                         Đang xử lý...
                                     </span>
-                                ) : paymentMethod === 'VIETQR' ? '📱 Đặt hàng & Hiện QR' : '🛍️ Đặt hàng ngay'}
+                                ) : paymentMethod === 'BANK_TRANSFER' ? '📱 Đặt hàng & Hiện QR' : '🛍️ Đặt hàng ngay'}
                             </button>
                             <p className="mt-3 text-center text-xs text-slate-400">🔒 Thông tin được bảo mật tuyệt đối</p>
                         </div>

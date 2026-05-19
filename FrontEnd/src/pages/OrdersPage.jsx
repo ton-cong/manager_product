@@ -156,7 +156,7 @@ const OrdersPage = () => {
                                                 ? 'bg-blue-100 text-blue-700'
                                                 : 'bg-orange-100 text-orange-700'
                                         }`}>
-                                            {order.paymentMethod === 'BANK_TRANSFER' ? 'VietQR' : 'COD'}
+                                            {order.paymentMethod === 'BANK_TRANSFER' ? 'BANK TRANSFER' : 'COD'}
                                         </span>
                                         <span>{order.fullName}</span>
                                     </div>
@@ -240,7 +240,7 @@ const OrdersPage = () => {
                             <div className="border-t border-slate-100 pt-4 space-y-2">
                                 <div className="flex justify-between text-sm">
                                     <span className="text-slate-500">Phương thức thanh toán</span>
-                                    <span className="font-medium text-slate-900">{selectedOrder.paymentMethod === 'BANK_TRANSFER' ? 'Chuyển khoản (VietQR)' : 'Thanh toán khi nhận hàng (COD)'}</span>
+                                    <span className="font-medium text-slate-900">{selectedOrder.paymentMethod === 'BANK_TRANSFER' ? 'Chuyển khoản (BANK TRANSFER)' : 'Thanh toán khi nhận hàng (COD)'}</span>
                                 </div>
                                 <div className="flex justify-between text-sm">
                                     <span className="text-slate-500">Trạng thái</span>
